@@ -1,0 +1,63 @@
+      using UnityEngine;
+    using UnityEngine.UIElements; 
+
+    public class GestorUI : MonoBehaviour
+    {
+        private VisualElement root;
+
+        void OnEnable()
+        {
+           
+            var uiDocument = GetComponent<UIDocument>();
+            if (uiDocument != null)
+            {
+                root = uiDocument.rootVisualElement;
+
+             
+                var miBoton = root.Q<Button>("presiona"); 
+                {
+                    miBoton.clicked += () => AccionBoton();
+                }
+            }
+        }
+
+        void AccionBoton()
+        {
+            Debug.Log("¡El botón fue presionado!");
+
+        }
+    }
+	
+	        using UnityEngine;
+
+        public class PlayerMovement : MonoBehaviour
+        {
+            public float moveSpeed = 5f; 
+            private Rigidbody2D rb; 
+
+            void Start()
+            {
+                rb = GetComponent<Rigidbody2D>(); 
+            }
+
+            void FixedUpdate()
+            {
+                float moveInput = Input.GetAxisRaw("Horizontal"); 
+                rb.velocity = new Vector2(moveInput * moveSpeed, rb.velocity.y); 
+            }
+        }
+		
+  public GameObject miPrefab;
+      Instantiate(miPrefab, new Vector3(0, 0, 0), Quaternion.identity);
+	  using UnityEngine;
+
+public class InstanciarPrefab : MonoBehaviour
+{
+    public GameObject prefabObjeto; 
+
+    void Start()
+    {
+      
+        Instantiate(prefabObjeto, transform.position, Quaternion.identity);
+    }
+}
